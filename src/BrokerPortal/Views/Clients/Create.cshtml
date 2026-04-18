@@ -1,0 +1,34 @@
+@model CreateClientViewModel
+@{
+    ViewData["Title"] = "Onboard client";
+}
+
+<h1>Onboard client importer</h1>
+
+<div class="card">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+
+        <label asp-for="CompanyName"></label>
+        <input asp-for="CompanyName" />
+        <span asp-validation-for="CompanyName" class="error"></span>
+
+        <label asp-for="TaxId"></label>
+        <input asp-for="TaxId" />
+        <span asp-validation-for="TaxId" class="error"></span>
+
+        <label>
+            <input asp-for="CreatePoa" type="checkbox" style="width:auto; margin-right:0.4rem;" />
+            @Html.DisplayNameFor(m => m.CreatePoa)
+        </label>
+
+        <label asp-for="PoaReference"></label>
+        <input asp-for="PoaReference" placeholder="e.g. POA-2025-0007" />
+
+        <p style="margin-top:1rem;">
+            <button type="submit">Save</button>
+            <a asp-action="Index" style="margin-left:0.5rem;">Cancel</a>
+        </p>
+    </form>
+</div>

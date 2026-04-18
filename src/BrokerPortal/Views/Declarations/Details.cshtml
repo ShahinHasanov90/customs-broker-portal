@@ -1,0 +1,94 @@
+@model Declaration
+@{
+    ViewData["Title"] = $"Declaration {Model.ReferenceNumber}";
+}
+
+<h1>@Model.ReferenceNumber</h1>
+
+<div class="card">
+    <div><strong>Status:</strong> <span class="pill">@Model.Status</span></div>
+    <div><strong>Created:</strong> @Model.CreatedOn.ToString("u")</div>
+    <div><strong>Lodged:</strong> @(Model.LodgedOn?.ToString("u") ?? "-")</div>
+    <div><strong>Client importer:</strong> @Model.ClientImporterId</div>
+</div>
+
+<div class="card">
+    <form asp-action="Submit" asp-route-id="@Model.Id" method="post" style="display:inline;">
+        @Html.AntiForgeryToken()
+        <button type="submit" @(Model.Status == DeclarationStatus.Draft ? "" : "disabled")>Submit</button>
+    </form>
+    <form asp-action="Withdraw" asp-route-id="@Model.Id" method="post" style="display:inline; margin-left:0.5rem;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="reason" value="Withdrawn by broker." />
+        <button type="submit" class="btn btn-danger"
+                @(Model.Status is DeclarationStatus.Draft or DeclarationStatus.Submitted ? "" : "disabled")>
+            Withdraw
+        </button>
+    </form>
+</div>
+
+<h2>Lines</h2>
+@if (Model.Lines.Count == 0)
+{
+    <div class="card muted">No lines.</div>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>HS code</th>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>UOM</th>
+                <th>Customs value</th>
+                <th>Origin</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var line in Model.Lines)
+            {
+                <tr>
+                    <td>@line.HsCode</td>
+                    <td>@line.Description</td>
+                    <td>@line.Quantity</td>
+                    <td>@line.UnitOfMeasure</td>
+                    <td>@line.CustomsValue.ToString("N2")</td>
+                    <td>@line.OriginCountry</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2>Timeline</h2>
+@if (Model.Events.Count == 0)
+{
+    <div class="card muted">No events recorded.</div>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>When</th>
+                <th>Type</th>
+                <th>Actor</th>
+                <th>Message</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ev in Model.Events.OrderByDescending(e => e.OccurredAt))
+            {
+                <tr>
+                    <td>@ev.OccurredAt.ToString("u")</td>
+                    <td>@ev.Type</td>
+                    <td>@ev.Actor</td>
+                    <td>@ev.Message</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<p style="margin-top:1.5rem;"><a asp-action="Index">Back to list</a></p>

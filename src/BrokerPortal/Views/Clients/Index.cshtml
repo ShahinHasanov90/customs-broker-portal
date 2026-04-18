@@ -1,0 +1,47 @@
+@model ClientListViewModel
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<h1>Clients@(string.IsNullOrEmpty(Model.BrokerName) ? "" : $" — {Model.BrokerName}")</h1>
+<p><a class="btn" asp-action="Create">Onboard client</a></p>
+
+@if (Model.Rows.Count == 0)
+{
+    <div class="card muted">No clients onboarded yet.</div>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Tax ID</th>
+                <th>Onboarded</th>
+                <th>PoA</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td>@row.Client.CompanyName</td>
+                    <td>@row.Client.TaxId</td>
+                    <td>@row.Client.OnboardedOn.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @if (row.HasActivePoa)
+                        {
+                            <span class="pill pill-ok">Active</span>
+                        }
+                        else
+                        {
+                            <span class="pill pill-warn">Missing</span>
+                        }
+                    </td>
+                    <td>@(row.Client.Active ? "Active" : "Inactive")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
