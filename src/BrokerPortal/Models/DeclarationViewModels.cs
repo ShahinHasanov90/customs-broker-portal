@@ -27,8 +27,8 @@ public class CreateDeclarationViewModel
     public string? UnitOfMeasure { get; set; }
 
     [Range(0, double.MaxValue)]
-    [Display(Name = "Customs value")]
-    public decimal CustomsValue { get; set; }
+    [Display(Name = "Import value")]
+    public decimal ImportValue { get; set; }
 
     [Display(Name = "Origin country")]
     public string? OriginCountry { get; set; }

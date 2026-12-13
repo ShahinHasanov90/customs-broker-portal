@@ -110,7 +110,7 @@ public class DeclarationsController : Controller
                     model.LineDescription ?? string.Empty,
                     model.Quantity,
                     model.UnitOfMeasure ?? "PCE",
-                    model.CustomsValue,
+                    model.ImportValue,
                     model.OriginCountry ?? "AZ"),
                 broker.Agents.FirstOrDefault()?.FullName ?? "system");
         }

@@ -1,10 +1,10 @@
-# customs-broker-portal
+# Broker Portal
 
-A web portal for licensed customs brokers who lodge import declarations on behalf of their client importers. The portal models the day-to-day reality of a broker shop: many clients, many declarations, strict lifecycle rules, and a legal requirement that a broker hold an active authorization document before acting for a client.
+A web portal for licensed trade brokers who lodge import declarations on behalf of their client importers. The portal models the day-to-day reality of a broker shop: many clients, many declarations, strict lifecycle rules, and a legal requirement that a broker hold an active authorization document before acting for a client.
 
 ## Domain
 
-A customs broker is a licensed intermediary between an importer and the customs authority. A single broker firm employs several authorized agents and manages a book of client importers. For each broker-client relationship the broker must hold a valid Power of Attorney (PoA) before lodging declarations on that client's behalf.
+A trade broker is a licensed intermediary between an importer and the trade authority. A single broker firm employs several authorized agents and manages a book of client importers. For each broker-client relationship the broker must hold a valid Power of Attorney (PoA) before lodging declarations on that client's behalf.
 
 Each declaration goes through a regulated lifecycle:
 
@@ -32,7 +32,7 @@ tests/
   BrokerPortal.Tests/       xUnit tests for the workflow and PoA service
 ```
 
-`BrokerPortal.Core` has no dependency on ASP.NET so it can be exercised directly from tests and, later, reused by a REST API or a worker that consumes messages from the customs authority.
+`BrokerPortal.Core` has no dependency on ASP.NET so it can be exercised directly from tests and, later, reused by a REST API or a worker that consumes messages from the trade authority.
 
 ## Build and run
 

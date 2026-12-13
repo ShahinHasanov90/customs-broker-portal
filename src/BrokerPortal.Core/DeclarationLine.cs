@@ -5,5 +5,5 @@ public record DeclarationLine(
     string Description,
     decimal Quantity,
     string UnitOfMeasure,
-    decimal CustomsValue,
+    decimal ImportValue,
     string OriginCountry);

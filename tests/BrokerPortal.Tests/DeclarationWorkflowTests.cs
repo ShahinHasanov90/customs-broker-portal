@@ -33,7 +33,7 @@ public class DeclarationWorkflowTests
         var d = NewDeclaration();
         _workflow.Transition(d, DeclarationStatus.Submitted, "agent@test");
 
-        _workflow.Transition(d, DeclarationStatus.Accepted, "customs@test");
+        _workflow.Transition(d, DeclarationStatus.Accepted, "regulator@test");
 
         Assert.Equal(DeclarationStatus.Accepted, d.Status);
         Assert.Equal(2, d.Events.Count);
@@ -44,9 +44,9 @@ public class DeclarationWorkflowTests
     {
         var d = NewDeclaration();
         _workflow.Transition(d, DeclarationStatus.Submitted, "agent@test");
-        _workflow.Transition(d, DeclarationStatus.Accepted, "customs@test");
+        _workflow.Transition(d, DeclarationStatus.Accepted, "regulator@test");
 
-        _workflow.Transition(d, DeclarationStatus.Released, "customs@test");
+        _workflow.Transition(d, DeclarationStatus.Released, "regulator@test");
 
         Assert.Equal(DeclarationStatus.Released, d.Status);
     }
@@ -105,7 +105,7 @@ public class DeclarationWorkflowTests
     {
         var d = NewDeclaration();
         _workflow.Transition(d, DeclarationStatus.Submitted, "a");
-        _workflow.Transition(d, DeclarationStatus.Rejected, "customs");
+        _workflow.Transition(d, DeclarationStatus.Rejected, "regulator");
         _workflow.Transition(d, DeclarationStatus.Amended, "a");
         _workflow.Transition(d, DeclarationStatus.Submitted, "a");
 

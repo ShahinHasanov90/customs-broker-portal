@@ -41,7 +41,7 @@ else
                 <th>Description</th>
                 <th>Qty</th>
                 <th>UOM</th>
-                <th>Customs value</th>
+                <th>Import value</th>
                 <th>Origin</th>
             </tr>
         </thead>
@@ -53,7 +53,7 @@ else
                     <td>@line.Description</td>
                     <td>@line.Quantity</td>
                     <td>@line.UnitOfMeasure</td>
-                    <td>@line.CustomsValue.ToString("N2")</td>
+                    <td>@line.ImportValue.ToString("N2")</td>
                     <td>@line.OriginCountry</td>
                 </tr>
             }
